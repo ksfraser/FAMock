@@ -224,12 +224,18 @@ namespace {
      * To seed a preference in a test, call set_company_pref() or
      * update_company_prefs() so the value is visible to the code under test.
      *
-     * NOTE: $_test_company_prefs is deliberately NOT honoured here. The dead
-     * get_company_pref() in FaSessionStubs.php used to consult it, but because
-     * this file loads first that branch was unreachable, so no dependent can be
-     * relying on it via famock today. Re-introducing it would silently change
-     * behaviour for suites that seed that global and expect famock to ignore it
-     * (ksf_bank_import does exactly this).
+     * LEGACY SEEDING STORE (v0.3.1 heritage, re-adopted 2026-11): $_test_company_prefs
+     * IS honoured - as a fallback for keys the canonical stores do not hold.
+     * Ecosystem helper files ("tests/helpers/*.php") still seed that global,
+     * and because famock is loaded by the composer autoloader "files" step its
+     * definitions are shadowed when famock loads first, so without this
+     * fallback every such seed was silently invisible. Precedence is
+     * canonical-first: a value written through set_company_pref() /
+     * update_company_prefs() always wins over a stale legacy seed for the
+     * same key, so suites that reset one store by name cannot be overridden
+     * by leftovers from the other. Resets may target any of the three
+     * globals; emptying the one that was read last is what ends the test's
+     * seeding influence.
      */
 
     /**
@@ -257,6 +263,10 @@ namespace {
             }
             if (isset($GLOBALS['__fa_prefs']) && is_array($GLOBALS['__fa_prefs'])) {
                 $prefs = $GLOBALS['__fa_prefs'] + $prefs;
+            }
+            // Legacy seeding store, lowest precedence ("+" keeps existing keys).
+            if (isset($GLOBALS['_test_company_prefs']) && is_array($GLOBALS['_test_company_prefs'])) {
+                $prefs += $GLOBALS['_test_company_prefs'];
             }
             return $prefs;
         }

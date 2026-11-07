@@ -155,5 +155,50 @@ final class CompanyPrefStubUniquenessTest extends TestCase
 
         $GLOBALS['__fa_company_prefs'] = [];
         $GLOBALS['__fa_prefs'] = [];
+        unset($GLOBALS['_test_company_prefs']);
+    }
+
+    /**
+     * The legacy seeding store ($_test_company_prefs) is honoured as a fallback
+     * for keys the canonical stores do not hold. Ecosystem helper files still
+     * seed that global, and because famock wins the function_exists race their
+     * seeds would otherwise be silently invisible.
+     */
+    public function testLegacyTestGlobalSeedsAKeyTheCanonicalStoresLack(): void
+    {
+        require_once __DIR__ . '/../../php/FaConstantStubs.php';
+
+        $GLOBALS['__fa_company_prefs'] = [];
+        $GLOBALS['__fa_prefs'] = [];
+        $GLOBALS['_test_company_prefs'] = ['legacy_pref' => 'legacy_value'];
+
+        $this->assertSame('legacy_value', get_company_pref('legacy_pref'));
+        $this->assertSame('legacy_value', get_company_prefs()['legacy_pref']);
+
+        unset($GLOBALS['_test_company_prefs']);
+        $this->assertNull(get_company_pref('legacy_pref'));
+    }
+
+    /**
+     * A value written through the famock API always wins over a stale legacy
+     * seed for the same key, so resets of either store cannot be overridden by
+     * leftovers from the other.
+     */
+    public function testCanonicalWritesWinOverAStaleLegacySeed(): void
+    {
+        require_once __DIR__ . '/../../php/FaConstantStubs.php';
+
+        $GLOBALS['__fa_company_prefs'] = [];
+        $GLOBALS['__fa_prefs'] = [];
+        $GLOBALS['_test_company_prefs'] = ['conflict_pref' => 'stale'];
+
+        set_company_pref('conflict_pref', 'fresh');
+        $this->assertSame('fresh', get_company_pref('conflict_pref'));
+
+        // The legacy store alone cannot resurrect the key once the canonical
+        // stores were emptied by a dependent's reset.
+        $GLOBALS['__fa_company_prefs'] = [];
+        unset($GLOBALS['_test_company_prefs']);
+        $this->assertNull(get_company_pref('conflict_pref'));
     }
 }
