@@ -142,6 +142,46 @@ namespace {
                     'bank_name' => 'Test Bank 2',
                     'account_code' => '1002',
                     'inactive' => 0
+                ],
+                3 => [
+                    'id' => 3,
+                    'bank_account_name' => 'Cash / Petty Cash',
+                    'bank_curr_code' => 'USD',
+                    'bank_name' => 'Cash on Hand',
+                    'account_code' => '1003',
+                    'inactive' => 0
+                ],
+                4 => [
+                    'id' => 4,
+                    'bank_account_name' => 'Savings Account',
+                    'bank_curr_code' => 'USD',
+                    'bank_name' => 'Test Bank',
+                    'account_code' => '1004',
+                    'inactive' => 0
+                ],
+                5 => [
+                    'id' => 5,
+                    'bank_account_name' => 'Chequing Account',
+                    'bank_curr_code' => 'CAD',
+                    'bank_name' => 'Test Bank',
+                    'account_code' => '1005',
+                    'inactive' => 0
+                ],
+                6 => [
+                    'id' => 6,
+                    'bank_account_name' => 'Credit Card - Visa',
+                    'bank_curr_code' => 'USD',
+                    'bank_name' => 'Test Bank',
+                    'account_code' => '2001',
+                    'inactive' => 0
+                ],
+                7 => [
+                    'id' => 7,
+                    'bank_account_name' => 'Credit Card - Mastercard',
+                    'bank_curr_code' => 'USD',
+                    'bank_name' => 'Test Bank',
+                    'account_code' => '2002',
+                    'inactive' => 0
                 ]
             ];
 
@@ -443,9 +483,25 @@ namespace {
 
     if (!function_exists('get_gl_account')) {
         function get_gl_account(string $accountCode) {
-            return [
+            $chart = [
+                '1000' => ['account_code' => '1000', 'account_name' => 'Cash', 'account_type' => 'A', 'account_code2' => ''],
+                '1001' => ['account_code' => '1001', 'account_name' => 'Savings', 'account_type' => 'A', 'account_code2' => ''],
+                '1002' => ['account_code' => '1002', 'account_name' => 'Chequing', 'account_type' => 'A', 'account_code2' => ''],
+                '1003' => ['account_code' => '1003', 'account_name' => 'Petty Cash', 'account_type' => 'A', 'account_code2' => ''],
+                '1004' => ['account_code' => '1004', 'account_name' => 'Bank Charges', 'account_type' => 'E', 'account_code2' => ''],
+                '1100' => ['account_code' => '1100', 'account_name' => 'Accounts Receivable', 'account_type' => 'A', 'account_code2' => ''],
+                '1200' => ['account_code' => '1200', 'account_name' => 'Inventory', 'account_type' => 'A', 'account_code2' => ''],
+                '2001' => ['account_code' => '2001', 'account_name' => 'Credit Card - Visa', 'account_type' => 'L', 'account_code2' => ''],
+                '2002' => ['account_code' => '2002', 'account_name' => 'Credit Card - Mastercard', 'account_type' => 'L', 'account_code2' => ''],
+                '2100' => ['account_code' => '2100', 'account_name' => 'Accounts Payable', 'account_type' => 'L', 'account_code2' => ''],
+                '4100' => ['account_code' => '4100', 'account_name' => 'Sales', 'account_type' => 'I', 'account_code2' => ''],
+                '5100' => ['account_code' => '5100', 'account_name' => 'Cost of Goods Sold', 'account_type' => 'C', 'account_code2' => ''],
+            ];
+            return $chart[$accountCode] ?? [
                 'account_code' => $accountCode,
                 'account_name' => 'Test Account',
+                'account_type' => 'A',
+                'account_code2' => '',
             ];
         }
     }
@@ -624,6 +680,1732 @@ if (!function_exists('get_user')) {
 }
 
 // Define functions in specific namespaces
+namespace {
+    // GL Account Functions
+    if (!function_exists('get_gl_account')) {
+        function get_gl_account($account_code) {
+            return [
+                'account_code' => $account_code,
+                'account_name' => 'Test Account',
+                'account_type' => 'A',
+                'account_code2' => '',
+                'inactive' => 0,
+            ];
+        }
+    }
+    if (!function_exists('add_gl_account')) {
+function add_gl_account($account_code, $account_name, $account_type, $account_code2 = '') {
+        return [
+            'account_code' => $account_code,
+            'account_name' => $account_name,
+            'account_type' => $account_type,
+            'account_code2' => $account_code2,
+            'inactive' => 0,
+        ];
+    }
+    }
+    if (!function_exists('update_gl_account')) {
+        function update_gl_account($account_code, $account_name, $account_type, $account_code2 = '') {
+            return true;
+        }
+    }
+    if (!function_exists('delete_gl_account')) {
+        function delete_gl_account($code) {
+            return true;
+        }
+    }
+
+    // Customer Payment Functions
+    if (!function_exists('write_customer_payment')) {
+        function write_customer_payment($trans_no, $customer_id, $branch_id, $bank_account, $date_, $ref, $amount, $discount = 0.0, $memo = '', $rate = 0.0, $charge = 0.0, $bank_amount = 0.0) {
+            return 200;
+        }
+    }
+    if (!function_exists('add_cust_allocation')) {
+        function add_cust_allocation($amount, $trans_type_from, $trans_no_from, $trans_type_to, $trans_no_to, $person_id, $date_) {
+            return true;
+        }
+    }
+    if (!function_exists('update_debtor_trans_allocation')) {
+        function update_debtor_trans_allocation($trans_type, $trans_no, $person_id) {
+            return true;
+        }
+    }
+
+    // Customer Functions
+    if (!function_exists('get_customer')) {
+        function get_customer($customer_id) {
+            return [
+                'debtor_no' => $customer_id,
+                'name' => 'Test Customer',
+                'debtor_ref' => 'TC001',
+                'address' => '123 Test St',
+                'curr_code' => 'USD',
+                'tax_id' => '',
+                'dimension_id' => 0,
+                'dimension2_id' => 0,
+                'credit_status' => '0',
+                'payment_terms' => 1,
+                'discount' => 0.0,
+                'pymt_discount' => 0.0,
+                'credit_limit' => 0.0,
+                'sales_type' => 1,
+                'notes' => '',
+                'inactive' => 0,
+            ];
+        }
+    }
+    if (!function_exists('get_customer_name')) {
+        function get_customer_name($customer_id) {
+            return 'Test Customer';
+        }
+    }
+    if (!function_exists('delete_customer')) {
+        function delete_customer($customer_id) {
+            return true;
+        }
+    }
+    // Credit Status Functions
+    if (!function_exists('add_credit_status')) {
+        function add_credit_status($account_code, $account_name, $account_type) { return true; }
+    }
+    if (!function_exists('update_credit_status')) {
+        function update_credit_status($account_code, $account_name, $account_type) { return true; }
+    }
+    if (!function_exists('get_all_credit_status')) {
+        function get_all_credit_status() { return []; }
+    }
+    if (!function_exists('get_credit_status')) {
+        function get_credit_status($account_code) { return ['account_code' => $account_code, 'account_name' => 'Test Credit Status', 'account_type' => 'A', 'account_code2' => '', 'inactive' => 0]; }
+    }
+    if (!function_exists('delete_credit_status')) {
+        function delete_credit_status($account_code) { return true; }
+    }
+    
+    // Customer Allocation Functions
+    if (!function_exists('add_cust_allocation')) {
+        function add_cust_allocation($amount, $trans_type_from, $trans_no_from, $trans_type_to, $trans_no_to, $person_id, $date_) { return true; }
+    }
+    if (!function_exists('delete_cust_allocation')) {
+        function delete_cust_allocation($trans_id) { return true; }
+    }
+    if (!function_exists('get_cust_allocation')) {
+        function get_cust_allocation($trans_id) { return []; }
+    }
+    if (!function_exists('update_debtor_trans_allocation')) {
+        function update_debtor_trans_allocation($trans_type, $trans_no, $person_id) { return true; }
+    }
+    if (!function_exists('void_cust_allocations')) {
+        function void_cust_allocations($type, $type_no, $date) { return true; }
+    }
+    if (!function_exists('clear_cust_alloctions')) {
+        function clear_cust_alloctions($type, $type_no, $person_id, $date) { return true; }
+    }
+    if (!function_exists('get_allocatable_from_cust_sql')) {
+        function get_allocatable_from_cust_sql($customer_id, $settled) { return ''; }
+    }
+    if (!function_exists('get_allocatable_sales_orders')) {
+        function get_allocatable_sales_orders($customer_id, $trans_no, $type) { return []; }
+    }
+    if (!function_exists('get_allocatable_to_cust_transactions')) {
+        function get_allocatable_to_cust_transactions($customer_id, $trans_no, $type) { return []; }
+    }
+    if (!function_exists('get_allocatable_from_cust_transactions')) {
+        function get_allocatable_from_cust_transactions($customer_id, $trans_no, $type) { return []; }
+    }
+    if (!function_exists('get_sql_for_customer_allocation_inquiry')) {
+        function get_sql_for_customer_allocation_inquiry($from, $to, $customer, $filterType, $settled) { return ''; }
+    }
+    
+    // Branches
+    if (!function_exists('add_branch')) {
+        function add_branch($customer_id, $br_name, $br_ref, $br_address, $salesman, $area, $tax_group_id, $sales_account, $sales_discount_account, $receivables_account, $payment_discount_account, $default_location, $br_post_address, $group_no, $default_ship_via, $notes, $bank_account) { return true; }
+    }
+    if (!function_exists('update_branch')) {
+        function update_branch($customer_id, $branch_code, $br_name, $br_ref, $br_address, $salesman, $area, $tax_group_id, $sales_account, $sales_discount_account, $receivables_account, $payment_discount_account, $default_location, $br_post_address, $group_no, $default_ship_via, $notes, $bank_account) { return true; }
+    }
+    if (!function_exists('delete_branch')) {
+        function delete_branch($customer_id, $branch_code) { return true; }
+    }
+    if (!function_exists('get_branch')) {
+        function get_branch($branch_id) { return []; }
+    }
+    if (!function_exists('get_cust_branch')) {
+        function get_cust_branch($customer_id, $branch_code) { return []; }
+    }
+    if (!function_exists('get_branch_accounts')) {
+        function get_branch_accounts($branch_id) { return []; }
+    }
+    if (!function_exists('get_branch_name')) {
+        function get_branch_name($branch_id) { return 'Test Branch'; }
+    }
+    if (!function_exists('get_cust_branches_from_group')) {
+        function get_cust_branches_from_group($group_no) { return []; }
+    }
+    if (!function_exists('get_default_info_for_branch')) {
+        function get_default_info_for_branch($customer_id) { return []; }
+    }
+    if (!function_exists('get_sql_for_customer_branches')) {
+        function get_sql_for_customer_branches($customer_id) { return ''; }
+    }
+    if (!function_exists('get_branch_contacts')) {
+        function get_branch_contacts($branch_code, $action, $customer_id, $default) { return []; }
+    }
+    if (!function_exists('get_default_branch')) {
+        function get_default_branch($customer_id, $ar_account) { return []; }
+    }
+    if (!function_exists('get_branches_search')) {
+        function get_branches_search($customer, $branch) { return []; }
+    }
+    
+    // Customer Functions
+    if (!function_exists('add_customer')) {
+        function add_customer($CustName, $cust_ref, $address, $tax_id, $curr_code, $dimension_id, $dimension2_id, $credit_status, $payment_terms, $discount, $pymt_discount, $credit_limit, $sales_type, $notes) { return 1001; }
+    }
+    if (!function_exists('update_customer')) {
+        function update_customer($customer_id, $CustName, $cust_ref, $address, $tax_id, $curr_code, $dimension_id, $dimension2_id, $credit_status, $payment_terms, $discount, $pymt_discount, $credit_limit, $sales_type, $notes) { return true; }
+    }
+    if (!function_exists('delete_customer')) {
+        function delete_customer($customer_id) { return true; }
+    }
+    if (!function_exists('get_customer_details')) {
+        function get_customer_details($customer_id, $to = null, $all = true) { return []; }
+    }
+    if (!function_exists('get_customer')) {
+        function get_customer($customer_id) { return ['debtor_no' => $customer_id, 'name' => 'Test Customer', 'debtor_ref' => 'CUST' . $customer_id, 'address' => '123 Test St', 'curr_code' => 'USD', 'tax_id' => '', 'dimension_id' => 0, 'dimension2_id' => 0, 'credit_status' => '0', 'payment_terms' => 1, 'discount' => 0.0, 'pymt_discount' => 0.0, 'credit_limit' => 10000.0, 'sales_type' => 1, 'notes' => '', 'inactive' => 0]; }
+    }
+    if (!function_exists('get_customer_name')) {
+        function get_customer_name($customer_id) { return 'Test Customer'; }
+    }
+    if (!function_exists('get_customer_habit')) {
+        function get_customer_habit($customer_id) { return []; }
+    }
+    if (!function_exists('get_customer_contacts')) {
+        function get_customer_contacts($customer_id, $action) { return []; }
+    }
+    if (!function_exists('get_current_cust_credit')) {
+        function get_current_cust_credit($customer_id) { return 0.0; }
+    }
+    if (!function_exists('is_new_customer')) {
+        function is_new_customer($id) { return true; }
+    }
+    if (!function_exists('get_customer_by_ref')) {
+        function get_customer_by_ref($reference) { return []; }
+    }
+    if (!function_exists('get_customer_currency')) {
+        function get_customer_currency($customer_id, $branch_id) { return 'USD'; }
+    }
+    if (!function_exists('get_customers_search')) {
+        function get_customers_search($customer) { return []; }
+    }
+    if (!function_exists('get_customer_trans_details')) {
+        function get_customer_trans_details($debtor_trans_type, $debtor_trans_no) { return []; }
+    }
+    if (!function_exists('void_customer_trans_details')) {
+        function void_customer_trans_details($type, $type_no) { return true; }
+    }
+    if (!function_exists('write_customer_trans_detail_item')) {
+        function write_customer_trans_detail_item($debtor_trans_type, $debtor_trans_no, $stock_id, $description, $quantity, $unit_price, $unit_tax, $discount_percent, $std_cost, $src_id, $line_id) { return true; }
+    }
+    if (!function_exists('update_customer_trans_version')) {
+        function update_customer_trans_version($type, $versions) { return true; }
+    }
+    if (!function_exists('get_customer_trans_version')) {
+        function get_customer_trans_version($type, $trans_no) { return []; }
+    }
+    if (!function_exists('write_customer_trans')) {
+        function write_customer_trans($trans_type, $trans_no, $debtor_no, $BranchNo, $date_, $ref, $Total, $discount, $Tax, $Freight, $FreightTax, $sales_type, $order_no, $ship_via, $due_date, $AllocAmt, $rate, $dimension_id, $dimension2_id, $payment_terms, $tax_included, $prep_amount) { return true; }
+    }
+    if (!function_exists('get_customer_trans')) {
+        function get_customer_trans($trans_no, $trans_type, $customer_id) { return []; }
+    }
+    if (!function_exists('exists_customer_trans')) {
+        function exists_customer_trans($type, $type_no) { return false; }
+    }
+    if (!function_exists('get_customer_trans_order')) {
+        function get_customer_trans_order($type, $trans_no) { return []; }
+    }
+    if (!function_exists('get_customer_details_from_trans')) {
+        function get_customer_details_from_trans($type, $type_no) { return []; }
+    }
+    
+    // GL Account Functions
+    if (!function_exists('add_gl_account')) {
+        function add_gl_account($account_code, $account_name, $account_type, $account_code2) { return true; }
+    }
+    if (!function_exists('update_gl_account')) {
+        function update_gl_account($account_code, $account_name, $account_type, $account_code2) { return true; }
+    }
+    if (!function_exists('delete_gl_account')) {
+        function delete_gl_account($code) { return true; }
+    }
+    if (!function_exists('get_gl_accounts')) {
+        function get_gl_accounts($from, $to, $type) { return []; }
+    }
+    if (!function_exists('get_gl_account')) {
+        function get_gl_account($code) { return ['account_code' => $code, 'account_name' => 'Test Account', 'account_type' => 'A', 'account_code2' => '', 'inactive' => 0]; }
+    }
+    if (!function_exists('is_account_balancesheet')) {
+        function is_account_balancesheet($code) { return false; }
+    }
+    if (!function_exists('get_gl_account_name')) {
+        function get_gl_account_name($code) { return 'Test GL Account'; }
+    }
+    if (!function_exists('is_subledger_account')) {
+        function is_subledger_account($account) { return false; }
+    }
+    if (!function_exists('get_subaccount_data')) {
+        function get_subaccount_data($code_id, $person_id) { return []; }
+    }
+    if (!function_exists('get_subaccount_name')) {
+        function get_subaccount_name($code_id, $person_id) { return 'Test Subaccount'; }
+    }
+    if (!function_exists('is_bank_account')) {
+        function is_bank_account($account_code) { return false; }
+    }
+    if (!function_exists('get_chart_accounts_search')) {
+        function get_chart_accounts_search($like) { return []; }
+    }
+    
+    // Account Types
+    if (!function_exists('add_account_type')) {
+        function add_account_type($id, $name, $class_id, $parent) { return true; }
+    }
+    if (!function_exists('update_account_type')) {
+        function update_account_type($id, $name, $class_id, $parent, $old_id) { return true; }
+    }
+    if (!function_exists('get_account_types')) {
+        function get_account_types($all, $class_id, $parent) { return []; }
+    }
+    if (!function_exists('get_account_type')) {
+        function get_account_type($id) { return []; }
+    }
+    if (!function_exists('get_account_type_name')) {
+        function get_account_type_name($id) { return 'Test Account Type'; }
+    }
+    if (!function_exists('delete_account_type')) {
+        function delete_account_type($id) { return true; }
+    }
+    
+    // Account Classes
+    if (!function_exists('add_account_class')) {
+        function add_account_class($id, $name, $ctype) { return true; }
+    }
+    if (!function_exists('update_account_class')) {
+        function update_account_class($id, $name, $ctype) { return true; }
+    }
+    if (!function_exists('get_account_classes')) {
+        function get_account_classes($all, $class_id) { return []; }
+    }
+    if (!function_exists('get_account_class')) {
+        function get_account_class($id) { return []; }
+    }
+    if (!function_exists('get_account_class_name')) {
+        function get_account_class_name($id) { return 'Test Account Class'; }
+    }
+    if (!function_exists('delete_account_class')) {
+        function delete_account_class($id) { return true; }
+    }
+    
+    // Bank Accounts
+    if (!function_exists('clear_dflt_curr_account')) {
+        function clear_dflt_curr_account($curr_code) { return true; }
+    }
+    if (!function_exists('add_bank_account')) {
+        function add_bank_account($account_code, $account_type, $bank_account_name, $bank_name, $bank_account_number, $bank_address, $bank_curr_code, $dflt_curr_act, $bank_charge_act) { return true; }
+    }
+    if (!function_exists('update_bank_account')) {
+        function update_bank_account($id, $account_code, $account_type, $bank_account_name, $bank_name, $bank_account_number, $bank_address, $bank_curr_code, $dflt_curr_act, $bank_charge_act) { return true; }
+    }
+    if (!function_exists('delete_bank_account')) {
+        function delete_bank_account($id) { return true; }
+    }
+    if (!function_exists('get_bank_accounts')) {
+        function get_bank_accounts($show_inactive) { return []; }
+    }
+    if (!function_exists('get_bank_gl_account')) {
+        function get_bank_gl_account($id) { return []; }
+    }
+    if (!function_exists('get_bank_charge_account')) {
+        function get_bank_charge_account($id) { return ''; }
+    }
+    
+    // Quick Entry
+    if (!function_exists('add_quick_entry')) {
+        function add_quick_entry($description, $type, $base_amount, $base_desc, $bal_type, $usage) { return true; }
+    }
+    if (!function_exists('update_quick_entry')) {
+        function update_quick_entry($selected_id, $description, $type, $base_amount, $base_desc, $bal_type, $usage) { return true; }
+    }
+    if (!function_exists('delete_quick_entry')) {
+        function delete_quick_entry($selected_id) { return true; }
+    }
+    if (!function_exists('add_quick_entry_line')) {
+        function add_quick_entry_line($qid, $action, $dest_id, $amount, $dim, $dim2, $memo) { return true; }
+    }
+    if (!function_exists('update_quick_entry_line')) {
+        function update_quick_entry_line($selected_id, $qid, $action, $dest_id, $amount, $dim, $dim2, $memo) { return true; }
+    }
+    if (!function_exists('delete_quick_entry_line')) {
+        function delete_quick_entry_line($selected_id) { return true; }
+    }
+    if (!function_exists('get_quick_entry')) {
+        function get_quick_entry($selected_id) { return []; }
+    }
+    if (!function_exists('get_quick_entry_lines')) {
+        function get_quick_entry_lines($qid) { return []; }
+    }
+    if (!function_exists('get_quick_entry_line')) {
+        function get_quick_entry_line($selected_id) { return []; }
+    }
+    
+    // Bank Reconciliation
+    if (!function_exists('get_max_reconciled')) {
+        function get_max_reconciled($date, $bank_account) { return ''; }
+    }
+    if (!function_exists('get_ending_reconciled')) {
+        function get_ending_reconciled($bank_account, $bank_date) { return ''; }
+    }
+    if (!function_exists('get_sql_for_bank_account_reconcile')) {
+        function get_sql_for_bank_account_reconcile($bank_account, $date) { return ''; }
+    }
+    if (!function_exists('update_reconciled_values')) {
+        function update_reconciled_values($reconcile_id, $reconcile_value, $reconcile_date, $end_balance, $bank_account) { return true; }
+    }
+    if (!function_exists('get_default_bank_account')) {
+        function get_default_bank_account($curr) { return []; }
+    }
+    if (!function_exists('get_default_customer_bank_account')) {
+        function get_default_customer_bank_account($cust_id) { return []; }
+    }
+    if (!function_exists('get_default_supplier_bank_account')) {
+        function get_default_supplier_bank_account($supplier_id) { return []; }
+    }
+    if (!function_exists('get_bank_account_limit')) {
+        function get_bank_account_limit($account, $date, $user) { return 0.0; }
+    }
+    if (!function_exists('get_bank_account_currency')) {
+        function get_bank_account_currency($id) { return 'USD'; }
+    }
+    
+    // Bank Trans
+    if (!function_exists('add_bank_trans')) {
+        function add_bank_trans($type, $trans_no, $bank_act, $ref, $date_, $amount, $person_type_id, $person_id, $currency, $err_msg, $rate) { return true; }
+    }
+    if (!function_exists('exists_bank_trans')) {
+        function exists_bank_trans($type, $type_no) { return false; }
+    }
+    if (!function_exists('get_bank_trans')) {
+        function get_bank_trans($trans_type, $trans_no, $person_type_id, $person_id) { return []; }
+    }
+    if (!function_exists('get_bank_trans_for_bank_account')) {
+        function get_bank_trans_for_bank_account($bank_account, $from, $to) { return []; }
+    }
+    if (!function_exists('get_balance_before_for_bank_account')) {
+        function get_balance_before_for_bank_account($bank_account, $from) { return ''; }
+    }
+    if (!function_exists('get_gl_trans_value')) {
+        function get_gl_trans_value($account, $type, $trans_no) { return 0.0; }
+    }
+    if (!function_exists('void_bank_trans')) {
+        function void_bank_trans($type, $type_no, $nested) { return true; }
+    }
+    if (!function_exists('check_bank_account_history')) {
+        function check_bank_account_history($delta_amount, $bank_account, $date, $user, $balance_offset) { return true; }
+    }
+    if (!function_exists('check_void_bank_trans')) {
+        function check_void_bank_trans($type, $type_no) { return true; }
+    }
+    
+    // Banking Functions
+    if (!function_exists('add_exchange_variation')) {
+        function add_exchange_variation($trans_no, $date_, $acc_id, $account, $currency, $person_type_id, $person_id) { return true; }
+    }
+    if (!function_exists('add_cust_supp_revaluation')) {
+        function add_cust_supp_revaluation($ledger_act, $ex_act, $date, $amount, $person_type_id, $person_id, $memo) { return true; }
+    }
+    if (!function_exists('get_cust_account_curr_balances')) {
+        function get_cust_account_curr_balances($date) { return []; }
+    }
+    if (!function_exists('get_supp_account_curr_balances')) {
+        function get_supp_account_curr_balances($date) { return []; }
+    }
+    if (!function_exists('get_account_home_balance')) {
+        function get_account_home_balance($person_id, $person_type, $rec_account, $to_date) { return 0.0; }
+    }
+    if (!function_exists('add_exchange_variation_all')) {
+        function add_exchange_variation_all($date, $ref, $memo) { return true; }
+    }
+    
+    // Currency Functions
+    if (!function_exists('update_currency')) {
+        function update_currency($curr_abrev, $symbol, $currency, $country, $hundreds_name, $auto_update) { return true; }
+    }
+    if (!function_exists('add_currency')) {
+        function add_currency($curr_abrev, $symbol, $currency, $country, $hundreds_name, $auto_update) { return true; }
+    }
+    if (!function_exists('delete_currency')) {
+        function delete_currency($curr_code) { return true; }
+    }
+    if (!function_exists('get_currency')) {
+        function get_currency($curr_code) { return ['curr_code' => $curr_code, 'symbol' => '$', 'currency' => 'USD', 'country' => 'US', 'hundreds_name' => 'cents', 'auto_update' => 0, 'inactive' => 0]; }
+    }
+    if (!function_exists('get_currencies')) {
+        function get_currencies($all) { return []; }
+    }
+    
+    // Journal Functions
+    if (!function_exists('add_journal')) {
+        function add_journal($type, $trans_no, $amount, $tran_date, $currency, $reference, $source_ref, $rate, $event_date, $doc_date) { return true; }
+    }
+    if (!function_exists('update_journal')) {
+        function update_journal($type, $trans_no, $amount, $tran_date, $currency, $reference, $source_ref, $rate, $event_date, $doc_date) { return true; }
+    }
+    if (!function_exists('delete_journal')) {
+        function delete_journal($type, $trans_no) { return true; }
+    }
+    if (!function_exists('get_journal')) {
+        function get_journal($type, $trans_no) { return []; }
+    }
+    if (!function_exists('write_cust_journal')) {
+        function write_cust_journal($trans_type, $trans_no, $branch_id, $date, $ref, $amount, $rate) { return true; }
+    }
+    if (!function_exists('write_supp_journal')) {
+        function write_supp_journal($trans_type, $trans_no, $supp_id, $date, $ref, $amount, $rate, $src_ref) { return true; }
+    }
+    if (!function_exists('write_journal_entries')) {
+        function write_journal_entries($cart) { return true; }
+    }
+    if (!function_exists('void_journal_trans')) {
+        function void_journal_trans($type, $type_no, $use_transaction) { return true; }
+    }
+    
+    // Exchange Rate Functions
+    if (!function_exists('get_exchange_rate')) {
+        function get_exchange_rate($rate_id) { return 1.0; }
+    }
+    if (!function_exists('get_date_exchange_rate')) {
+        function get_date_exchange_rate($curr_code, $date_) { return 1.0; }
+    }
+    if (!function_exists('get_last_exchange_rate')) {
+        function get_last_exchange_rate($curr_code, $date_) { return 1.0; }
+    }
+    if (!function_exists('update_exchange_rate')) {
+        function update_exchange_rate($curr_code, $date_, $buy_rate, $sell_rate) { return true; }
+    }
+    if (!function_exists('add_exchange_rate')) {
+        function add_exchange_rate($curr_code, $date_, $buy_rate, $sell_rate) { return true; }
+    }
+    if (!function_exists('add_new_exchange_rate')) {
+        function add_new_exchange_rate($curr_code, $date_, $ex_rate) { return true; }
+    }
+    if (!function_exists('delete_exchange_rate')) {
+        function delete_exchange_rate($rate_id) { return true; }
+    }
+    if (!function_exists('get_extern_rate')) {
+        function get_extern_rate($curr_b, $provider, $date) { return 1.0; }
+    }
+    if (!function_exists('get_sql_for_exchange_rates')) {
+        function get_sql_for_exchange_rates($curr) { return ''; }
+    }
+    
+    // GL Trans Functions
+    if (!function_exists('add_gl_trans')) {
+        function add_gl_trans($type, $trans_id, $date_, $account, $dimension, $dimension2, $memo_, $amount, $currency, $person_type_id, $person_id, $err_msg, $rate) { return true; }
+    }
+    if (!function_exists('add_gl_trans_std_cost')) {
+        function add_gl_trans_std_cost($type, $trans_id, $date_, $account, $dimension, $dimension2, $memo_, $amount, $person_type_id, $person_id, $err_msg) { return true; }
+    }
+    if (!function_exists('add_gl_balance')) {
+        function add_gl_balance($type, $trans_id, $date_, $amount, $person_type_id, $person_id) { return true; }
+    }
+    if (!function_exists('get_gl_transactions')) {
+        function get_gl_transactions($from_date, $to_date, $trans_no, $account, $dimension, $dimension2, $filter_type, $amount_min, $amount_max, $person_id) { return []; }
+    }
+    if (!function_exists('get_gl_wo_cost_trans')) {
+        function get_gl_wo_cost_trans($trans_id, $cost_type, $all_gl) { return []; }
+    }
+    if (!function_exists('get_gl_wo_issue_trans')) {
+        function get_gl_wo_issue_trans($trans_id, $person_id, $all_gl) { return []; }
+    }
+    if (!function_exists('get_gl_wo_productions')) {
+        function get_gl_wo_productions($trans_id, $all_gl) { return []; }
+    }
+    if (!function_exists('get_gl_balance_from_to')) {
+        function get_gl_balance_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return 0.0; }
+    }
+    if (!function_exists('get_gl_trans_from_to')) {
+        function get_gl_trans_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return []; }
+    }
+    if (!function_exists('get_balance')) {
+        function get_balance($account, $dimension, $dimension2, $from, $to, $from_incl, $to_incl) { return 0.0; }
+    }
+    if (!function_exists('get_budget_trans_from_to')) {
+        function get_budget_trans_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return []; }
+    }
+    if (!function_exists('exists_gl_budget')) {
+        function exists_gl_budget($date_, $account, $dimension, $dimension2) { return false; }
+    }
+    if (!function_exists('add_update_gl_budget_trans')) {
+        function add_update_gl_budget_trans($date_, $account, $dimension, $dimension2, $amount) { return true; }
+    }
+    if (!function_exists('delete_gl_budget_trans')) {
+        function delete_gl_budget_trans($date_, $account, $dimension, $dimension2) { return true; }
+    }
+    if (!function_exists('get_only_budget_trans_from_to')) {
+        function get_only_budget_trans_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return []; }
+    }
+    if (!function_exists('add_gl_tax_details')) {
+        function add_gl_tax_details($gl_code, $trans_type, $trans_no, $amount, $ex_rate, $date, $memo, $included, $net_amount) { return true; }
+    }
+    if (!function_exists('add_trans_tax_details')) {
+        function add_trans_tax_details($trans_type, $trans_no, $tax_id, $rate, $included, $amount, $net_amount, $ex_rate, $tran_date, $memo, $reg_type) { return true; }
+    }
+    if (!function_exists('get_trans_tax_details')) {
+        function get_trans_tax_details($trans_type, $trans_no) { return []; }
+    }
+    if (!function_exists('void_trans_tax_details')) {
+        function void_trans_tax_details($type, $type_no) { return true; }
+    }
+    if (!function_exists('clear_trans_tax_details')) {
+        function clear_trans_tax_details($type, $type_no) { return true; }
+    }
+    if (!function_exists('get_tax_summary')) {
+        function get_tax_summary($from, $to, $also_zero_purchases) { return []; }
+    }
+    if (!function_exists('exists_gl_trans')) {
+        function exists_gl_trans($type, $trans_id) { return false; }
+    }
+    if (!function_exists('void_gl_trans')) {
+        function void_gl_trans($type, $trans_id, $nested) { return true; }
+    }
+    if (!function_exists('clear_gl_trans')) {
+        function clear_gl_trans($type, $trans_id, $nested) { return true; }
+    }
+    if (!function_exists('get_sql_for_journal_inquiry')) {
+        function get_sql_for_journal_inquiry($filter, $from, $to, $ref, $memo, $alsoclosed, $user_id, $contractor_id, $dimension) { return ''; }
+    }
+    
+    // Inventory / Stock Functions
+    if (!function_exists('add_stock_adjustment')) {
+        function add_stock_adjustment($stock_id, $material_cost, $labour_cost, $overhead_cost, $last_cost, $refline, $memo_) { return true; }
+    }
+    if (!function_exists('void_stock_adjustment')) {
+        function void_stock_adjustment($stock_id) { return true; }
+    }
+    if (!function_exists('get_stock_adjustment_items')) {
+        function get_stock_adjustment_items($stock_id) { return []; }
+    }
+    if (!function_exists('add_stock_adjustment_item')) {
+        function add_stock_adjustment_item($stock_id, $material_cost, $labour_cost, $overhead_cost, $last_cost, $refline, $memo_) { return true; }
+    }
+    if (!function_exists('add_item_category')) {
+        function add_item_category($category_id, $category_name, $parent) { return true; }
+    }
+    if (!function_exists('update_item_category')) {
+        function update_item_category($category_id, $category_name, $parent) { return true; }
+    }
+    if (!function_exists('delete_item_category')) {
+        function delete_item_category($category_id) { return true; }
+    }
+    if (!function_exists('get_item_categories')) {
+        function get_item_categories() { return []; }
+    }
+    if (!function_exists('get_category_name')) {
+        function get_category_name($category_id) { return 'Test Category'; }
+    }
+    if (!function_exists('add_stock_transfer')) {
+        function add_stock_transfer($Items, $location_from, $location_to, $date_, $reference, $memo_) { return true; }
+    }
+    if (!function_exists('add_stock_transfer_item')) {
+        function add_stock_transfer_item($transfer_id, $stock_id, $location_from, $location_to, $date_, $reference, $quantity) { return true; }
+    }
+    if (!function_exists('get_stock_transfer')) {
+        function get_stock_transfer($trans_no) { return []; }
+    }
+    if (!function_exists('get_stock_transfer_items')) {
+        function get_stock_transfer_items($trans_no) { return []; }
+    }
+    if (!function_exists('void_stock_transfer')) {
+        function void_stock_transfer($trans_no) { return true; }
+    }
+    if (!function_exists('add_item_price')) {
+        function add_item_price($stock_id, $sales_type_id, $curr_abrev, $price) { return true; }
+    }
+    if (!function_exists('update_item_price')) {
+        function update_item_price($price_id, $sales_type_id, $curr_abrev, $price) { return true; }
+    }
+    if (!function_exists('delete_item_price')) {
+        function delete_item_price($price_id) { return true; }
+    }
+    if (!function_exists('get_prices')) {
+        function get_prices($stock_id) { return []; }
+    }
+    if (!function_exists('get_stock_price')) {
+        function get_stock_price($price_id) { return []; }
+    }
+    if (!function_exists('get_stock_price_type_currency')) {
+        function get_stock_price_type_currency($stock_id, $type, $currency) { return []; }
+    }
+    
+    // Item Purchasing Data Functions
+    if (!function_exists('add_item_purchasing_data')) {
+        function add_item_purchasing_data($supplier_id, $stock_id, $price, $suppliers_uom, $conversion_factor, $supplier_description) { return true; }
+    }
+    if (!function_exists('update_item_purchasing_data')) {
+        function update_item_purchasing_data($selected_id, $stock_id, $price, $suppliers_uom, $conversion_factor, $supplier_description) { return true; }
+    }
+    if (!function_exists('delete_item_purchasing_data')) {
+        function delete_item_purchasing_data($selected_id, $stock_id) { return true; }
+    }
+    if (!function_exists('get_items_purchasing_data')) {
+        function get_items_purchasing_data($stock_id) { return []; }
+    }
+    if (!function_exists('get_item_purchasing_data')) {
+        function get_item_purchasing_data($selected_id, $stock_id) { return []; }
+    }
+    
+    // Item Unit Functions
+    if (!function_exists('write_item_unit')) {
+        function write_item_unit($selected, $abbr, $description, $decimals) { return true; }
+    }
+    if (!function_exists('delete_item_unit')) {
+        function delete_item_unit($unit) { return true; }
+    }
+    if (!function_exists('get_item_unit')) {
+        function get_item_unit($unit) { return []; }
+    }
+    if (!function_exists('get_unit_descr')) {
+        function get_unit_descr($unit) { return 'Test Unit'; }
+    }
+    if (!function_exists('get_all_item_units')) {
+        function get_all_item_units($all = false) { return []; }
+    }
+    if (!function_exists('get_unit_dec')) {
+        function get_unit_dec($stock_id) { return 2; }
+    }
+    
+    // Work Order Functions
+    if (!function_exists('add_work_order')) {
+        function add_work_order($wo_ref, $loc_code, $units_reqd, $stock_id, $type, $date_, $required_by, $memo_, $costs, $cr_acc, $labour, $cr_lab_acc) { return true; }
+    }
+    if (!function_exists('update_work_order')) {
+        function update_work_order($woid, $loc_code, $units_reqd, $stock_id, $date_, $required_by, $memo_) { return true; }
+    }
+    if (!function_exists('delete_work_order')) {
+        function delete_work_order($woid, $stock_id, $qty, $date) { return true; }
+    }
+    if (!function_exists('get_work_order')) {
+        function get_work_order($woid, $allow_null) { return []; }
+    }
+    if (!function_exists('work_order_has_productions')) {
+        function work_order_has_productions($woid) { return false; }
+    }
+    if (!function_exists('work_order_has_issues')) {
+        function work_order_has_issues($woid) { return false; }
+    }
+    if (!function_exists('work_order_has_payments')) {
+        function work_order_has_payments($woid) { return false; }
+    }
+    if (!function_exists('release_work_order')) {
+        function release_work_order($woid, $releaseDate, $memo_) { return true; }
+    }
+    if (!function_exists('close_work_order')) {
+        function close_work_order($woid) { return true; }
+    }
+    if (!function_exists('work_order_is_closed')) {
+        function work_order_is_closed($woid) { return false; }
+    }
+    if (!function_exists('work_order_update_finished_quantity')) {
+        function work_order_update_finished_quantity($woid, $quantity, $force_close) { return true; }
+    }
+    if (!function_exists('reopen_work_order')) {
+        function reopen_work_order($woid) { return true; }
+    }
+    if (!function_exists('void_work_order')) {
+        function void_work_order($woid) { return true; }
+    }
+    
+    // GRN Functions
+    if (!function_exists('add_grn')) {
+        function add_grn(&$po) { return true; }
+    }
+    if (!function_exists('add_grn_batch')) {
+        function add_grn_batch($po_number, $supplier_id, $reference, $location, $date_, $rate) { return true; }
+    }
+    if (!function_exists('add_grn_detail_item')) {
+        function add_grn_detail_item($grn_batch_id, $po_detail_item, $item_code, $description, $standard_unit_cost, $quantity_received, $price, $quantity) { return true; }
+    }
+    if (!function_exists('get_grn_batch_from_item')) {
+        function get_grn_batch_from_item($item) { return []; }
+    }
+    if (!function_exists('get_grn_batch')) {
+        function get_grn_batch($grn) { return []; }
+    }
+    if (!function_exists('get_grn_items')) {
+        function get_grn_items($grn_batch_id, $supplier_id, $outstanding_only, $is_invoiced_only, $invoice_no, $begin, $end) { return []; }
+    }
+    if (!function_exists('get_grn_item_detail')) {
+        function get_grn_item_detail($grn_item_no) { return []; }
+    }
+    if (!function_exists('read_grn_items_to_order')) {
+        function read_grn_items_to_order(&$grn_batch, &$order) { return true; }
+    }
+    if (!function_exists('read_grn')) {
+        function read_grn($grn_batch, &$order) { return true; }
+    }
+    if (!function_exists('get_po_grns')) {
+        function get_po_grns($po_number) { return []; }
+    }
+    if (!function_exists('exists_grn')) {
+        function exists_grn($grn_batch) { return false; }
+    }
+    if (!function_exists('exists_grn_on_invoices')) {
+        function exists_grn_on_invoices($grn_batch) { return false; }
+    }
+    if (!function_exists('void_grn')) {
+        function void_grn($grn_batch) { return true; }
+    }
+    
+    // Supplier Invoice Item Functions
+    if (!function_exists('add_supp_invoice_item')) {
+        function add_supp_invoice_item($supp_trans_type, $supp_trans_no, $stock_id, $description, $gl_code, $unit_price, $unit_tax, $quantity, $grn_item_id, $po_detail_item_id, $memo_, $dim_id, $dim2_id) { return true; }
+    }
+    if (!function_exists('add_supp_invoice_gl_item')) {
+        function add_supp_invoice_gl_item($supp_trans_type, $supp_trans_no, $gl_code, $amount, $memo_, $dim_id, $dim2_id) { return true; }
+    }
+    if (!function_exists('get_supp_invoice_items')) {
+        function get_supp_invoice_items($supp_trans_type, $supp_trans_no) { return []; }
+    }
+    if (!function_exists('void_supp_invoice_items')) {
+        function void_supp_invoice_items($type, $type_no) { return true; }
+    }
+    
+    // Supplier Functions
+    if (!function_exists('read_supplier_details_to_trans')) {
+        function read_supplier_details_to_trans(&$supp_trans, $supplier_id) { return true; }
+    }
+    if (!function_exists('update_supp_received_items_for_invoice')) {
+        function update_supp_received_items_for_invoice($id, $po_detail_item, $qty_invoiced, $chg_price) { return true; }
+    }
+    if (!function_exists('get_diff_in_home_currency')) {
+        function get_diff_in_home_currency($supplier, $old_date, $date, $amount1, $amount2) { return 0.0; }
+    }
+    if (!function_exists('add_supp_invoice')) {
+        function add_supp_invoice(&$supp_trans) { return true; }
+    }
+    if (!function_exists('get_po_invoices_credits')) {
+        function get_po_invoices_credits($po_number) { return []; }
+    }
+    if (!function_exists('get_tax_overrides')) {
+        function get_tax_overrides($trans_type, $trans_no) { return []; }
+    }
+    if (!function_exists('read_supp_invoice')) {
+        function read_supp_invoice($trans_no, $trans_type, &$supp_trans) { return true; }
+    }
+    if (!function_exists('get_matching_invoice_item')) {
+        function get_matching_invoice_item($stock_id, $po_item_id) { return []; }
+    }
+    if (!function_exists('void_supp_invoice')) {
+        function void_supp_invoice($type, $type_no) { return true; }
+    }
+    if (!function_exists('get_gl_account_info')) {
+        function get_gl_account_info($acc) { return []; }
+    }
+    if (!function_exists('is_reference_already_there')) {
+        function is_reference_already_there($supplier_id, $supp_reference, $trans_no) { return false; }
+    }
+    if (!function_exists('remove_not_invoice_item')) {
+        function remove_not_invoice_item($id) { return true; }
+    }
+    if (!function_exists('find_src_invoices')) {
+        function find_src_invoices($cart) { return true; }
+    }
+    
+    // Supplier Functions
+    if (!function_exists('add_supplier')) {
+        function add_supplier($supp_name, $supp_ref, $address, $supp_address, $gst_no, $website, $supp_account_no, $bank_account, $credit_limit, $dimension_id, $dimension2_id, $curr_code, $payment_terms, $payable_account, $purchase_account, $payment_discount_account, $notes, $tax_group_id, $tax_included) { return true; }
+    }
+    if (!function_exists('update_supplier')) {
+        function update_supplier($supplier_id, $supp_name, $supp_ref, $address, $supp_address, $gst_no, $website, $supp_account_no, $bank_account, $credit_limit, $dimension_id, $dimension2_id, $curr_code, $payment_terms, $payable_account, $purchase_account, $payment_discount_account, $notes, $tax_group_id, $tax_included) { return true; }
+    }
+    if (!function_exists('delete_supplier')) {
+        function delete_supplier($supplier_id) { return true; }
+    }
+    if (!function_exists('get_supplier_details')) {
+        function get_supplier_details($supplier_id, $to = null, $all = true) { return []; }
+    }
+    if (!function_exists('get_supplier')) {
+        function get_supplier($supplier_id) { return ['supplier_id' => $supplier_id, 'supp_name' => 'Test Supplier', 'supp_ref' => 'SUP' . $supplier_id, 'address' => '123 Supplier St', 'curr_code' => 'USD', 'tax_group_id' => 1, 'payment_terms' => 1, 'credit_limit' => 10000.0, 'inactive' => 0]; }
+    }
+    if (!function_exists('get_supplier_name')) {
+        function get_supplier_name($supplier_id) { return 'Test Supplier'; }
+    }
+    if (!function_exists('get_supplier_accounts')) {
+        function get_supplier_accounts($supplier_id) { return []; }
+    }
+    if (!function_exists('get_supplier_contacts')) {
+        function get_supplier_contacts($supplier_id, $action) { return []; }
+    }
+    if (!function_exists('get_current_supp_credit')) {
+        function get_current_supp_credit($supplier_id) { return 0.0; }
+    }
+    if (!function_exists('is_new_supplier')) {
+        function is_new_supplier($id) { return true; }
+    }
+    if (!function_exists('get_supplier_currency')) {
+        function get_supplier_currency($supplier_id) { return 'USD'; }
+    }
+    if (!function_exists('get_suppliers_search')) {
+        function get_suppliers_search($supplier) { return []; }
+    }
+    
+    // Supplier Trans Functions
+    if (!function_exists('write_supp_trans')) {
+        function write_supp_trans($type, $trans_no, $supplier_id, $date_, $due_date, $reference, $supp_reference, $amount, $amount_tax, $discount, $err_msg, $rate, $included) { return true; }
+    }
+    if (!function_exists('get_supp_trans')) {
+        function get_supp_trans($trans_no, $trans_type, $supplier_id) { return []; }
+    }
+    if (!function_exists('get_supp_payment_before')) {
+        function get_supp_payment_before($supplier_id, $date) { return ''; }
+    }
+    if (!function_exists('exists_supp_trans')) {
+        function exists_supp_trans($type, $type_no) { return false; }
+    }
+    if (!function_exists('void_supp_trans')) {
+        function void_supp_trans($type, $type_no) { return true; }
+    }
+    if (!function_exists('clear_supp_trans')) {
+        function clear_supp_trans($type, $type_no) { return true; }
+    }
+    if (!function_exists('post_void_supp_trans')) {
+        function post_void_supp_trans($type, $type_no) { return true; }
+    }
+    
+    echo "Added stub functions successfully.\n";
+    
+    // Credit Status Functions
+    if (!function_exists('add_credit_status')) {
+        function add_credit_status($account_code, $account_name, $account_type) { return true; }
+    }
+    if (!function_exists('update_credit_status')) {
+        function update_credit_status($account_code, $account_name, $account_type) { return true; }
+    }
+    if (!function_exists('get_all_credit_status')) {
+        function get_all_credit_status() { return []; }
+    }
+    if (!function_exists('get_credit_status')) {
+        function get_credit_status($account_code) { return ['account_code' => $account_code, 'account_name' => 'Test Credit Status', 'account_type' => 'A', 'account_code2' => '', 'inactive' => 0]; }
+    }
+    if (!function_exists('delete_credit_status')) {
+        function delete_credit_status($account_code) { return true; }
+    }
+    
+    // Customer Allocation Functions
+    if (!function_exists('add_cust_allocation')) {
+        function add_cust_allocation($amount, $trans_type_from, $trans_no_from, $trans_type_to, $trans_no_to, $person_id, $date_) { return true; }
+    }
+    if (!function_exists('delete_cust_allocation')) {
+        function delete_cust_allocation($trans_id) { return true; }
+    }
+    if (!function_exists('get_cust_allocation')) {
+        function get_cust_allocation($trans_id) { return []; }
+    }
+    if (!function_exists('update_debtor_trans_allocation')) {
+        function update_debtor_trans_allocation($trans_type, $trans_no, $person_id) { return true; }
+    }
+    if (!function_exists('void_cust_allocations')) {
+        function void_cust_allocations($type, $type_no, $date) { return true; }
+    }
+    if (!function_exists('clear_cust_alloctions')) {
+        function clear_cust_alloctions($type, $type_no, $person_id, $date) { return true; }
+    }
+    if (!function_exists('get_allocatable_from_cust_sql')) {
+        function get_allocatable_from_cust_sql($customer_id, $settled) { return ''; }
+    }
+    if (!function_exists('get_allocatable_sales_orders')) {
+        function get_allocatable_sales_orders($customer_id, $trans_no, $type) { return []; }
+    }
+    if (!function_exists('get_allocatable_to_cust_transactions')) {
+        function get_allocatable_to_cust_transactions($customer_id, $trans_no, $type) { return []; }
+    }
+    if (!function_exists('get_allocatable_from_cust_transactions')) {
+        function get_allocatable_from_cust_transactions($customer_id, $trans_no, $type) { return []; }
+    }
+    if (!function_exists('get_sql_for_customer_allocation_inquiry')) {
+        function get_sql_for_customer_allocation_inquiry($from, $to, $customer, $filterType, $settled) { return ''; }
+    }
+    
+    // Branches
+    if (!function_exists('add_branch')) {
+        function add_branch($customer_id, $br_name, $br_ref, $br_address, $salesman, $area, $tax_group_id, $sales_account, $sales_discount_account, $receivables_account, $payment_discount_account, $default_location, $br_post_address, $group_no, $default_ship_via, $notes, $bank_account) { return true; }
+    }
+    if (!function_exists('update_branch')) {
+        function update_branch($customer_id, $branch_code, $br_name, $br_ref, $br_address, $salesman, $area, $tax_group_id, $sales_account, $sales_discount_account, $receivables_account, $payment_discount_account, $default_location, $br_post_address, $group_no, $default_ship_via, $notes, $bank_account) { return true; }
+    }
+    if (!function_exists('delete_branch')) {
+        function delete_branch($customer_id, $branch_code) { return true; }
+    }
+    if (!function_exists('get_branch')) {
+        function get_branch($branch_id) { return []; }
+    }
+    if (!function_exists('get_cust_branch')) {
+        function get_cust_branch($customer_id, $branch_code) { return []; }
+    }
+    if (!function_exists('get_branch_accounts')) {
+        function get_branch_accounts($branch_id) { return []; }
+    }
+    if (!function_exists('get_branch_name')) {
+        function get_branch_name($branch_id) { return 'Test Branch'; }
+    }
+    if (!function_exists('get_cust_branches_from_group')) {
+        function get_cust_branches_from_group($group_no) { return []; }
+    }
+    if (!function_exists('get_default_info_for_branch')) {
+        function get_default_info_for_branch($customer_id) { return []; }
+    }
+    if (!function_exists('get_sql_for_customer_branches')) {
+        function get_sql_for_customer_branches($customer_id) { return ''; }
+    }
+    if (!function_exists('get_branch_contacts')) {
+        function get_branch_contacts($branch_code, $action, $customer_id, $default) { return []; }
+    }
+    if (!function_exists('get_default_branch')) {
+        function get_default_branch($customer_id, $ar_account) { return []; }
+    }
+    if (!function_exists('get_branches_search')) {
+        function get_branches_search($customer, $branch) { return []; }
+    }
+    
+    // Customer Functions
+    if (!function_exists('add_customer')) {
+        function add_customer($CustName, $cust_ref, $address, $tax_id, $curr_code, $dimension_id, $dimension2_id, $credit_status, $payment_terms, $discount, $pymt_discount, $credit_limit, $sales_type, $notes) { return 1001; }
+    }
+    if (!function_exists('update_customer')) {
+        function update_customer($customer_id, $CustName, $cust_ref, $address, $tax_id, $curr_code, $dimension_id, $dimension2_id, $credit_status, $payment_terms, $discount, $pymt_discount, $credit_limit, $sales_type, $notes) { return true; }
+    }
+    if (!function_exists('delete_customer')) {
+        function delete_customer($customer_id) { return true; }
+    }
+    if (!function_exists('get_customer_details')) {
+        function get_customer_details($customer_id, $to = null, $all = true) { return []; }
+    }
+    if (!function_exists('get_customer')) {
+        function get_customer($customer_id) { return ['debtor_no' => $customer_id, 'name' => 'Test Customer', 'debtor_ref' => 'CUST' . $customer_id, 'address' => '123 Test St', 'curr_code' => 'USD', 'tax_id' => '', 'dimension_id' => 0, 'dimension2_id' => 0, 'credit_status' => '0', 'payment_terms' => 1, 'discount' => 0.0, 'pymt_discount' => 0.0, 'credit_limit' => 10000.0, 'sales_type' => 1, 'notes' => '', 'inactive' => 0]; }
+    }
+    if (!function_exists('get_customer_name')) {
+        function get_customer_name($customer_id) { return 'Test Customer'; }
+    }
+    if (!function_exists('get_customer_habit')) {
+        function get_customer_habit($customer_id) { return []; }
+    }
+    if (!function_exists('get_customer_contacts')) {
+        function get_customer_contacts($customer_id, $action) { return []; }
+    }
+    if (!function_exists('get_current_cust_credit')) {
+        function get_current_cust_credit($customer_id) { return 0.0; }
+    }
+    if (!function_exists('is_new_customer')) {
+        function is_new_customer($id) { return true; }
+    }
+    if (!function_exists('get_customer_by_ref')) {
+        function get_customer_by_ref($reference) { return []; }
+    }
+    if (!function_exists('get_customer_currency')) {
+        function get_customer_currency($customer_id, $branch_id) { return 'USD'; }
+    }
+    if (!function_exists('get_customers_search')) {
+        function get_customers_search($customer) { return []; }
+    }
+    if (!function_exists('get_customer_trans_details')) {
+        function get_customer_trans_details($debtor_trans_type, $debtor_trans_no) { return []; }
+    }
+    if (!function_exists('void_customer_trans_details')) {
+        function void_customer_trans_details($type, $type_no) { return true; }
+    }
+    if (!function_exists('write_customer_trans_detail_item')) {
+        function write_customer_trans_detail_item($debtor_trans_type, $debtor_trans_no, $stock_id, $description, $quantity, $unit_price, $unit_tax, $discount_percent, $std_cost, $src_id, $line_id) { return true; }
+    }
+    if (!function_exists('update_customer_trans_version')) {
+        function update_customer_trans_version($type, $versions) { return true; }
+    }
+    if (!function_exists('get_customer_trans_version')) {
+        function get_customer_trans_version($type, $trans_no) { return []; }
+    }
+    if (!function_exists('write_customer_trans')) {
+        function write_customer_trans($trans_type, $trans_no, $debtor_no, $BranchNo, $date_, $ref, $Total, $discount, $Tax, $Freight, $FreightTax, $sales_type, $order_no, $ship_via, $due_date, $AllocAmt, $rate, $dimension_id, $dimension2_id, $payment_terms, $tax_included, $prep_amount) { return true; }
+    }
+    if (!function_exists('get_customer_trans')) {
+        function get_customer_trans($trans_no, $trans_type, $customer_id) { return []; }
+    }
+    if (!function_exists('exists_customer_trans')) {
+        function exists_customer_trans($type, $type_no) { return false; }
+    }
+    if (!function_exists('get_customer_trans_order')) {
+        function get_customer_trans_order($type, $trans_no) { return []; }
+    }
+    if (!function_exists('get_customer_details_from_trans')) {
+        function get_customer_details_from_trans($type, $type_no) { return []; }
+    }
+    
+    // GL Account Functions
+    if (!function_exists('add_gl_account')) {
+        function add_gl_account($account_code, $account_name, $account_type, $account_code2) { return true; }
+    }
+    if (!function_exists('update_gl_account')) {
+        function update_gl_account($account_code, $account_name, $account_type, $account_code2) { return true; }
+    }
+    if (!function_exists('delete_gl_account')) {
+        function delete_gl_account($code) { return true; }
+    }
+    if (!function_exists('get_gl_accounts')) {
+        function get_gl_accounts($from, $to, $type) { return []; }
+    }
+    if (!function_exists('get_gl_account')) {
+        function get_gl_account($code) { return ['account_code' => $code, 'account_name' => 'Test Account', 'account_type' => 'A', 'account_code2' => '', 'inactive' => 0]; }
+    }
+    if (!function_exists('is_account_balancesheet')) {
+        function is_account_balancesheet($code) { return false; }
+    }
+    if (!function_exists('get_gl_account_name')) {
+        function get_gl_account_name($code) { return 'Test GL Account'; }
+    }
+    if (!function_exists('is_subledger_account')) {
+        function is_subledger_account($account) { return false; }
+    }
+    if (!function_exists('get_subaccount_data')) {
+        function get_subaccount_data($code_id, $person_id) { return []; }
+    }
+    if (!function_exists('get_subaccount_name')) {
+        function get_subaccount_name($code_id, $person_id) { return 'Test Subaccount'; }
+    }
+    if (!function_exists('is_bank_account')) {
+        function is_bank_account($account_code) { return false; }
+    }
+    if (!function_exists('get_chart_accounts_search')) {
+        function get_chart_accounts_search($like) { return []; }
+    }
+    
+    // Account Types
+    if (!function_exists('add_account_type')) {
+        function add_account_type($id, $name, $class_id, $parent) { return true; }
+    }
+    if (!function_exists('update_account_type')) {
+        function update_account_type($id, $name, $class_id, $parent, $old_id) { return true; }
+    }
+    if (!function_exists('get_account_types')) {
+        function get_account_types($all, $class_id, $parent) { return []; }
+    }
+    if (!function_exists('get_account_type')) {
+        function get_account_type($id) { return []; }
+    }
+    if (!function_exists('get_account_type_name')) {
+        function get_account_type_name($id) { return 'Test Account Type'; }
+    }
+    if (!function_exists('delete_account_type')) {
+        function delete_account_type($id) { return true; }
+    }
+    
+    // Account Classes
+    if (!function_exists('add_account_class')) {
+        function add_account_class($id, $name, $ctype) { return true; }
+    }
+    if (!function_exists('update_account_class')) {
+        function update_account_class($id, $name, $ctype) { return true; }
+    }
+    if (!function_exists('get_account_classes')) {
+        function get_account_classes($all, $class_id) { return []; }
+    }
+    if (!function_exists('get_account_class')) {
+        function get_account_class($id) { return []; }
+    }
+    if (!function_exists('get_account_class_name')) {
+        function get_account_class_name($id) { return 'Test Account Class'; }
+    }
+    if (!function_exists('delete_account_class')) {
+        function delete_account_class($id) { return true; }
+    }
+    
+    // Bank Accounts
+    if (!function_exists('clear_dflt_curr_account')) {
+        function clear_dflt_curr_account($curr_code) { return true; }
+    }
+    if (!function_exists('add_bank_account')) {
+        function add_bank_account($account_code, $account_type, $bank_account_name, $bank_name, $bank_account_number, $bank_address, $bank_curr_code, $dflt_curr_act, $bank_charge_act) { return true; }
+    }
+    if (!function_exists('update_bank_account')) {
+        function update_bank_account($id, $account_code, $account_type, $bank_account_name, $bank_name, $bank_account_number, $bank_address, $bank_curr_code, $dflt_curr_act, $bank_charge_act) { return true; }
+    }
+    if (!function_exists('delete_bank_account')) {
+        function delete_bank_account($id) { return true; }
+    }
+    if (!function_exists('get_bank_accounts')) {
+        function get_bank_accounts($show_inactive) { return []; }
+    }
+    if (!function_exists('get_bank_gl_account')) {
+        function get_bank_gl_account($id) { return []; }
+    }
+    if (!function_exists('get_bank_charge_account')) {
+        function get_bank_charge_account($id) { return ''; }
+    }
+    
+    // Quick Entry
+    if (!function_exists('add_quick_entry')) {
+        function add_quick_entry($description, $type, $base_amount, $base_desc, $bal_type, $usage) { return true; }
+    }
+    if (!function_exists('update_quick_entry')) {
+        function update_quick_entry($selected_id, $description, $type, $base_amount, $base_desc, $bal_type, $usage) { return true; }
+    }
+    if (!function_exists('delete_quick_entry')) {
+        function delete_quick_entry($selected_id) { return true; }
+    }
+    if (!function_exists('add_quick_entry_line')) {
+        function add_quick_entry_line($qid, $action, $dest_id, $amount, $dim, $dim2, $memo) { return true; }
+    }
+    if (!function_exists('update_quick_entry_line')) {
+        function update_quick_entry_line($selected_id, $qid, $action, $dest_id, $amount, $dim, $dim2, $memo) { return true; }
+    }
+    if (!function_exists('delete_quick_entry_line')) {
+        function delete_quick_entry_line($selected_id) { return true; }
+    }
+    if (!function_exists('get_quick_entry')) {
+        function get_quick_entry($selected_id) { return []; }
+    }
+    if (!function_exists('get_quick_entry_lines')) {
+        function get_quick_entry_lines($qid) { return []; }
+    }
+    if (!function_exists('get_quick_entry_line')) {
+        function get_quick_entry_line($selected_id) { return []; }
+    }
+    
+    // Bank Reconciliation
+    if (!function_exists('get_max_reconciled')) {
+        function get_max_reconciled($date, $bank_account) { return ''; }
+    }
+    if (!function_exists('get_ending_reconciled')) {
+        function get_ending_reconciled($bank_account, $bank_date) { return ''; }
+    }
+    if (!function_exists('get_sql_for_bank_account_reconcile')) {
+        function get_sql_for_bank_account_reconcile($bank_account, $date) { return ''; }
+    }
+    if (!function_exists('update_reconciled_values')) {
+        function update_reconciled_values($reconcile_id, $reconcile_value, $reconcile_date, $end_balance, $bank_account) { return true; }
+    }
+    if (!function_exists('get_default_bank_account')) {
+        function get_default_bank_account($curr) { return []; }
+    }
+    if (!function_exists('get_default_customer_bank_account')) {
+        function get_default_customer_bank_account($cust_id) { return []; }
+    }
+    if (!function_exists('get_default_supplier_bank_account')) {
+        function get_default_supplier_bank_account($supplier_id) { return []; }
+    }
+    if (!function_exists('get_bank_account_limit')) {
+        function get_bank_account_limit($account, $date, $user) { return 0.0; }
+    }
+    if (!function_exists('get_bank_account_currency')) {
+        function get_bank_account_currency($id) { return 'USD'; }
+    }
+    
+    // Bank Trans
+    if (!function_exists('add_bank_trans')) {
+        function add_bank_trans($type, $trans_no, $bank_act, $ref, $date_, $amount, $person_type_id, $person_id, $currency, $err_msg, $rate) { return true; }
+    }
+    if (!function_exists('exists_bank_trans')) {
+        function exists_bank_trans($type, $type_no) { return false; }
+    }
+    if (!function_exists('get_bank_trans')) {
+        function get_bank_trans($trans_type, $trans_no, $person_type_id, $person_id) { return []; }
+    }
+    if (!function_exists('get_bank_trans_for_bank_account')) {
+        function get_bank_trans_for_bank_account($bank_account, $from, $to) { return []; }
+    }
+    if (!function_exists('get_balance_before_for_bank_account')) {
+        function get_balance_before_for_bank_account($bank_account, $from) { return ''; }
+    }
+    if (!function_exists('get_gl_trans_value')) {
+        function get_gl_trans_value($account, $type, $trans_no) { return 0.0; }
+    }
+    if (!function_exists('void_bank_trans')) {
+        function void_bank_trans($type, $type_no, $nested) { return true; }
+    }
+    if (!function_exists('check_bank_account_history')) {
+        function check_bank_account_history($delta_amount, $bank_account, $date, $user, $balance_offset) { return true; }
+    }
+    if (!function_exists('check_void_bank_trans')) {
+        function check_void_bank_trans($type, $type_no) { return true; }
+    }
+    
+    // Banking Functions
+    if (!function_exists('add_exchange_variation')) {
+        function add_exchange_variation($trans_no, $date_, $acc_id, $account, $currency, $person_type_id, $person_id) { return true; }
+    }
+    if (!function_exists('add_cust_supp_revaluation')) {
+        function add_cust_supp_revaluation($ledger_act, $ex_act, $date, $amount, $person_type_id, $person_id, $memo) { return true; }
+    }
+    if (!function_exists('get_cust_account_curr_balances')) {
+        function get_cust_account_curr_balances($date) { return []; }
+    }
+    if (!function_exists('get_supp_account_curr_balances')) {
+        function get_supp_account_curr_balances($date) { return []; }
+    }
+    if (!function_exists('get_account_home_balance')) {
+        function get_account_home_balance($person_id, $person_type, $rec_account, $to_date) { return 0.0; }
+    }
+    if (!function_exists('add_exchange_variation_all')) {
+        function add_exchange_variation_all($date, $ref, $memo) { return true; }
+    }
+    
+    // Currency Functions
+    if (!function_exists('update_currency')) {
+        function update_currency($curr_abrev, $symbol, $currency, $country, $hundreds_name, $auto_update) { return true; }
+    }
+    if (!function_exists('add_currency')) {
+        function add_currency($curr_abrev, $symbol, $currency, $country, $hundreds_name, $auto_update) { return true; }
+    }
+    if (!function_exists('delete_currency')) {
+        function delete_currency($curr_code) { return true; }
+    }
+    if (!function_exists('get_currency')) {
+        function get_currency($curr_code) { return ['curr_code' => $curr_code, 'symbol' => '$', 'currency' => 'USD', 'country' => 'US', 'hundreds_name' => 'cents', 'auto_update' => 0, 'inactive' => 0]; }
+    }
+    if (!function_exists('get_currencies')) {
+        function get_currencies($all) { return []; }
+    }
+    
+    // Journal Functions
+    if (!function_exists('add_journal')) {
+        function add_journal($type, $trans_no, $amount, $tran_date, $currency, $reference, $source_ref, $rate, $event_date, $doc_date) { return true; }
+    }
+    if (!function_exists('update_journal')) {
+        function update_journal($type, $trans_no, $amount, $tran_date, $currency, $reference, $source_ref, $rate, $event_date, $doc_date) { return true; }
+    }
+    if (!function_exists('delete_journal')) {
+        function delete_journal($type, $trans_no) { return true; }
+    }
+    if (!function_exists('get_journal')) {
+        function get_journal($type, $trans_no) { return []; }
+    }
+    if (!function_exists('write_cust_journal')) {
+        function write_cust_journal($trans_type, $trans_no, $branch_id, $date, $ref, $amount, $rate) { return true; }
+    }
+    if (!function_exists('write_supp_journal')) {
+        function write_supp_journal($trans_type, $trans_no, $supp_id, $date, $ref, $amount, $rate, $src_ref) { return true; }
+    }
+    if (!function_exists('write_journal_entries')) {
+        function write_journal_entries($cart) { return true; }
+    }
+    if (!function_exists('void_journal_trans')) {
+        function void_journal_trans($type, $type_no, $use_transaction) { return true; }
+    }
+    
+    // Exchange Rate Functions
+    if (!function_exists('get_exchange_rate')) {
+        function get_exchange_rate($rate_id) { return 1.0; }
+    }
+    if (!function_exists('get_date_exchange_rate')) {
+        function get_date_exchange_rate($curr_code, $date_) { return 1.0; }
+    }
+    if (!function_exists('get_last_exchange_rate')) {
+        function get_last_exchange_rate($curr_code, $date_) { return 1.0; }
+    }
+    if (!function_exists('update_exchange_rate')) {
+        function update_exchange_rate($curr_code, $date_, $buy_rate, $sell_rate) { return true; }
+    }
+    if (!function_exists('add_exchange_rate')) {
+        function add_exchange_rate($curr_code, $date_, $buy_rate, $sell_rate) { return true; }
+    }
+    if (!function_exists('add_new_exchange_rate')) {
+        function add_new_exchange_rate($curr_code, $date_, $ex_rate) { return true; }
+    }
+    if (!function_exists('delete_exchange_rate')) {
+        function delete_exchange_rate($rate_id) { return true; }
+    }
+    if (!function_exists('get_extern_rate')) {
+        function get_extern_rate($curr_b, $provider, $date) { return 1.0; }
+    }
+    if (!function_exists('get_sql_for_exchange_rates')) {
+        function get_sql_for_exchange_rates($curr) { return ''; }
+    }
+    
+    // GL Trans Functions
+    if (!function_exists('add_gl_trans')) {
+        function add_gl_trans($type, $trans_id, $date_, $account, $dimension, $dimension2, $memo_, $amount, $currency, $person_type_id, $person_id, $err_msg, $rate) { return true; }
+    }
+    if (!function_exists('add_gl_trans_std_cost')) {
+        function add_gl_trans_std_cost($type, $trans_id, $date_, $account, $dimension, $dimension2, $memo_, $amount, $person_type_id, $person_id, $err_msg) { return true; }
+    }
+    if (!function_exists('add_gl_balance')) {
+        function add_gl_balance($type, $trans_id, $date_, $amount, $person_type_id, $person_id) { return true; }
+    }
+    if (!function_exists('get_gl_transactions')) {
+        function get_gl_transactions($from_date, $to_date, $trans_no, $account, $dimension, $dimension2, $filter_type, $amount_min, $amount_max, $person_id) { return []; }
+    }
+    if (!function_exists('get_gl_wo_cost_trans')) {
+        function get_gl_wo_cost_trans($trans_id, $cost_type, $all_gl) { return []; }
+    }
+    if (!function_exists('get_gl_wo_issue_trans')) {
+        function get_gl_wo_issue_trans($trans_id, $person_id, $all_gl) { return []; }
+    }
+    if (!function_exists('get_gl_wo_productions')) {
+        function get_gl_wo_productions($trans_id, $all_gl) { return []; }
+    }
+    if (!function_exists('get_gl_balance_from_to')) {
+        function get_gl_balance_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return 0.0; }
+    }
+    if (!function_exists('get_gl_trans_from_to')) {
+        function get_gl_trans_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return []; }
+    }
+    if (!function_exists('get_balance')) {
+        function get_balance($account, $dimension, $dimension2, $from, $to, $from_incl, $to_incl) { return 0.0; }
+    }
+    if (!function_exists('get_budget_trans_from_to')) {
+        function get_budget_trans_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return []; }
+    }
+    if (!function_exists('exists_gl_budget')) {
+        function exists_gl_budget($date_, $account, $dimension, $dimension2) { return false; }
+    }
+    if (!function_exists('add_update_gl_budget_trans')) {
+        function add_update_gl_budget_trans($date_, $account, $dimension, $dimension2, $amount) { return true; }
+    }
+    if (!function_exists('delete_gl_budget_trans')) {
+        function delete_gl_budget_trans($date_, $account, $dimension, $dimension2) { return true; }
+    }
+    if (!function_exists('get_only_budget_trans_from_to')) {
+        function get_only_budget_trans_from_to($from_date, $to_date, $account, $dimension, $dimension2) { return []; }
+    }
+    if (!function_exists('add_gl_tax_details')) {
+        function add_gl_tax_details($gl_code, $trans_type, $trans_no, $amount, $ex_rate, $date, $memo, $included, $net_amount) { return true; }
+    }
+    if (!function_exists('add_trans_tax_details')) {
+        function add_trans_tax_details($trans_type, $trans_no, $tax_id, $rate, $included, $amount, $net_amount, $ex_rate, $tran_date, $memo, $reg_type) { return true; }
+    }
+    if (!function_exists('get_trans_tax_details')) {
+        function get_trans_tax_details($trans_type, $trans_no) { return []; }
+    }
+    if (!function_exists('void_trans_tax_details')) {
+        function void_trans_tax_details($type, $type_no) { return true; }
+    }
+    if (!function_exists('clear_trans_tax_details')) {
+        function clear_trans_tax_details($type, $type_no) { return true; }
+    }
+    if (!function_exists('get_tax_summary')) {
+        function get_tax_summary($from, $to, $also_zero_purchases) { return []; }
+    }
+    if (!function_exists('exists_gl_trans')) {
+        function exists_gl_trans($type, $trans_id) { return false; }
+    }
+    if (!function_exists('void_gl_trans')) {
+        function void_gl_trans($type, $trans_id, $nested) { return true; }
+    }
+    if (!function_exists('clear_gl_trans')) {
+        function clear_gl_trans($type, $trans_id, $nested) { return true; }
+    }
+    if (!function_exists('get_sql_for_journal_inquiry')) {
+        function get_sql_for_journal_inquiry($filter, $from, $to, $ref, $memo, $alsoclosed, $user_id, $contractor_id, $dimension) { return ''; }
+    }
+    
+    // Inventory / Stock Functions
+    if (!function_exists('add_stock_adjustment')) {
+        function add_stock_adjustment($stock_id, $material_cost, $labour_cost, $overhead_cost, $last_cost, $refline, $memo_) { return true; }
+    }
+    if (!function_exists('void_stock_adjustment')) {
+        function void_stock_adjustment($stock_id) { return true; }
+    }
+    if (!function_exists('get_stock_adjustment_items')) {
+        function get_stock_adjustment_items($stock_id) { return []; }
+    }
+    if (!function_exists('add_stock_adjustment_item')) {
+        function add_stock_adjustment_item($stock_id, $material_cost, $labour_cost, $overhead_cost, $last_cost, $refline, $memo_) { return true; }
+    }
+    if (!function_exists('add_item_category')) {
+        function add_item_category($category_id, $category_name, $parent) { return true; }
+    }
+    if (!function_exists('update_item_category')) {
+        function update_item_category($category_id, $category_name, $parent) { return true; }
+    }
+    if (!function_exists('delete_item_category')) {
+        function delete_item_category($category_id) { return true; }
+    }
+    if (!function_exists('get_item_categories')) {
+        function get_item_categories() { return []; }
+    }
+    if (!function_exists('get_category_name')) {
+        function get_category_name($category_id) { return 'Test Category'; }
+    }
+    if (!function_exists('add_stock_transfer')) {
+        function add_stock_transfer($Items, $location_from, $location_to, $date_, $reference, $memo_) { return true; }
+    }
+    if (!function_exists('add_stock_transfer_item')) {
+        function add_stock_transfer_item($transfer_id, $stock_id, $location_from, $location_to, $date_, $reference, $quantity) { return true; }
+    }
+    if (!function_exists('get_stock_transfer')) {
+        function get_stock_transfer($trans_no) { return []; }
+    }
+    if (!function_exists('get_stock_transfer_items')) {
+        function get_stock_transfer_items($trans_no) { return []; }
+    }
+    if (!function_exists('void_stock_transfer')) {
+        function void_stock_transfer($trans_no) { return true; }
+    }
+    if (!function_exists('add_item_price')) {
+        function add_item_price($stock_id, $sales_type_id, $curr_abrev, $price) { return true; }
+    }
+    if (!function_exists('update_item_price')) {
+        function update_item_price($price_id, $sales_type_id, $curr_abrev, $price) { return true; }
+    }
+    if (!function_exists('delete_item_price')) {
+        function delete_item_price($price_id) { return true; }
+    }
+    if (!function_exists('get_prices')) {
+        function get_prices($stock_id) { return []; }
+    }
+    if (!function_exists('get_stock_price')) {
+        function get_stock_price($price_id) { return []; }
+    }
+    if (!function_exists('get_stock_price_type_currency')) {
+        function get_stock_price_type_currency($stock_id, $type, $currency) { return []; }
+    }
+    
+    // Item Purchasing Data Functions
+    if (!function_exists('add_item_purchasing_data')) {
+        function add_item_purchasing_data($supplier_id, $stock_id, $price, $suppliers_uom, $conversion_factor, $supplier_description) { return true; }
+    }
+    if (!function_exists('update_item_purchasing_data')) {
+        function update_item_purchasing_data($selected_id, $stock_id, $price, $suppliers_uom, $conversion_factor, $supplier_description) { return true; }
+    }
+    if (!function_exists('delete_item_purchasing_data')) {
+        function delete_item_purchasing_data($selected_id, $stock_id) { return true; }
+    }
+    if (!function_exists('get_items_purchasing_data')) {
+        function get_items_purchasing_data($stock_id) { return []; }
+    }
+    if (!function_exists('get_item_purchasing_data')) {
+        function get_item_purchasing_data($selected_id, $stock_id) { return []; }
+    }
+    
+    // Item Unit Functions
+    if (!function_exists('write_item_unit')) {
+        function write_item_unit($selected, $abbr, $description, $decimals) { return true; }
+    }
+    if (!function_exists('delete_item_unit')) {
+        function delete_item_unit($unit) { return true; }
+    }
+    if (!function_exists('get_item_unit')) {
+        function get_item_unit($unit) { return []; }
+    }
+    if (!function_exists('get_unit_descr')) {
+        function get_unit_descr($unit) { return 'Test Unit'; }
+    }
+    if (!function_exists('get_all_item_units')) {
+        function get_all_item_units($all = false) { return []; }
+    }
+    if (!function_exists('get_unit_dec')) {
+        function get_unit_dec($stock_id) { return 2; }
+    }
+    
+    // Work Order Functions
+    if (!function_exists('add_work_order')) {
+        function add_work_order($wo_ref, $loc_code, $units_reqd, $stock_id, $type, $date_, $required_by, $memo_, $costs, $cr_acc, $labour, $cr_lab_acc) { return true; }
+    }
+    if (!function_exists('update_work_order')) {
+        function update_work_order($woid, $loc_code, $units_reqd, $stock_id, $date_, $required_by, $memo_) { return true; }
+    }
+    if (!function_exists('delete_work_order')) {
+        function delete_work_order($woid, $stock_id, $qty, $date) { return true; }
+    }
+    if (!function_exists('get_work_order')) {
+        function get_work_order($woid, $allow_null) { return []; }
+    }
+    if (!function_exists('work_order_has_productions')) {
+        function work_order_has_productions($woid) { return false; }
+    }
+    if (!function_exists('work_order_has_issues')) {
+        function work_order_has_issues($woid) { return false; }
+    }
+    if (!function_exists('work_order_has_payments')) {
+        function work_order_has_payments($woid) { return false; }
+    }
+    if (!function_exists('release_work_order')) {
+        function release_work_order($woid, $releaseDate, $memo_) { return true; }
+    }
+    if (!function_exists('close_work_order')) {
+        function close_work_order($woid) { return true; }
+    }
+    if (!function_exists('work_order_is_closed')) {
+        function work_order_is_closed($woid) { return false; }
+    }
+    if (!function_exists('work_order_update_finished_quantity')) {
+        function work_order_update_finished_quantity($woid, $quantity, $force_close) { return true; }
+    }
+    if (!function_exists('reopen_work_order')) {
+        function reopen_work_order($woid) { return true; }
+    }
+    if (!function_exists('void_work_order')) {
+        function void_work_order($woid) { return true; }
+    }
+    
+    // GRN Functions
+    if (!function_exists('add_grn')) {
+        function add_grn(&$po) { return true; }
+    }
+    if (!function_exists('add_grn_batch')) {
+        function add_grn_batch($po_number, $supplier_id, $reference, $location, $date_, $rate) { return true; }
+    }
+    if (!function_exists('add_grn_detail_item')) {
+        function add_grn_detail_item($grn_batch_id, $po_detail_item, $item_code, $description, $standard_unit_cost, $quantity_received, $price, $quantity) { return true; }
+    }
+    if (!function_exists('get_grn_batch_from_item')) {
+        function get_grn_batch_from_item($item) { return []; }
+    }
+    if (!function_exists('get_grn_batch')) {
+        function get_grn_batch($grn) { return []; }
+    }
+    if (!function_exists('get_grn_items')) {
+        function get_grn_items($grn_batch_id, $supplier_id, $outstanding_only, $is_invoiced_only, $invoice_no, $begin, $end) { return []; }
+    }
+    if (!function_exists('get_grn_item_detail')) {
+        function get_grn_item_detail($grn_item_no) { return []; }
+    }
+    if (!function_exists('read_grn_items_to_order')) {
+        function read_grn_items_to_order(&$grn_batch, &$order) { return true; }
+    }
+    if (!function_exists('read_grn')) {
+        function read_grn($grn_batch, &$order) { return true; }
+    }
+    if (!function_exists('get_po_grns')) {
+        function get_po_grns($po_number) { return []; }
+    }
+    if (!function_exists('exists_grn')) {
+        function exists_grn($grn_batch) { return false; }
+    }
+    if (!function_exists('exists_grn_on_invoices')) {
+        function exists_grn_on_invoices($grn_batch) { return false; }
+    }
+    if (!function_exists('void_grn')) {
+        function void_grn($grn_batch) { return true; }
+    }
+    
+    // Supplier Invoice Item Functions
+    if (!function_exists('add_supp_invoice_item')) {
+        function add_supp_invoice_item($supp_trans_type, $supp_trans_no, $stock_id, $description, $gl_code, $unit_price, $unit_tax, $quantity, $grn_item_id, $po_detail_item_id, $memo_, $dim_id, $dim2_id) { return true; }
+    }
+    if (!function_exists('add_supp_invoice_gl_item')) {
+        function add_supp_invoice_gl_item($supp_trans_type, $supp_trans_no, $gl_code, $amount, $memo_, $dim_id, $dim2_id) { return true; }
+    }
+    if (!function_exists('get_supp_invoice_items')) {
+        function get_supp_invoice_items($supp_trans_type, $supp_trans_no) { return []; }
+    }
+    if (!function_exists('void_supp_invoice_items')) {
+        function void_supp_invoice_items($type, $type_no) { return true; }
+    }
+    
+    // Supplier Functions
+    if (!function_exists('read_supplier_details_to_trans')) {
+        function read_supplier_details_to_trans(&$supp_trans, $supplier_id) { return true; }
+    }
+    if (!function_exists('update_supp_received_items_for_invoice')) {
+        function update_supp_received_items_for_invoice($id, $po_detail_item, $qty_invoiced, $chg_price) { return true; }
+    }
+    if (!function_exists('get_diff_in_home_currency')) {
+        function get_diff_in_home_currency($supplier, $old_date, $date, $amount1, $amount2) { return 0.0; }
+    }
+    if (!function_exists('add_supp_invoice')) {
+        function add_supp_invoice(&$supp_trans) { return true; }
+    }
+    if (!function_exists('get_po_invoices_credits')) {
+        function get_po_invoices_credits($po_number) { return []; }
+    }
+    if (!function_exists('get_tax_overrides')) {
+        function get_tax_overrides($trans_type, $trans_no) { return []; }
+    }
+    if (!function_exists('read_supp_invoice')) {
+        function read_supp_invoice($trans_no, $trans_type, &$supp_trans) { return true; }
+    }
+    if (!function_exists('get_matching_invoice_item')) {
+        function get_matching_invoice_item($stock_id, $po_item_id) { return []; }
+    }
+    if (!function_exists('void_supp_invoice')) {
+        function void_supp_invoice($type, $type_no) { return true; }
+    }
+    if (!function_exists('get_gl_account_info')) {
+        function get_gl_account_info($acc) { return []; }
+    }
+    if (!function_exists('is_reference_already_there')) {
+        function is_reference_already_there($supplier_id, $supp_reference, $trans_no) { return false; }
+    }
+    if (!function_exists('remove_not_invoice_item')) {
+        function remove_not_invoice_item($id) { return true; }
+    }
+    if (!function_exists('find_src_invoices')) {
+        function find_src_invoices($cart) { return true; }
+    }
+    
+    // Supplier Functions
+    if (!function_exists('add_supplier')) {
+        function add_supplier($supp_name, $supp_ref, $address, $supp_address, $gst_no, $website, $supp_account_no, $bank_account, $credit_limit, $dimension_id, $dimension2_id, $curr_code, $payment_terms, $payable_account, $purchase_account, $payment_discount_account, $notes, $tax_group_id, $tax_included) { return true; }
+    }
+    if (!function_exists('update_supplier')) {
+        function update_supplier($supplier_id, $supp_name, $supp_ref, $address, $supp_address, $gst_no, $website, $supp_account_no, $bank_account, $credit_limit, $dimension_id, $dimension2_id, $curr_code, $payment_terms, $payable_account, $purchase_account, $payment_discount_account, $notes, $tax_group_id, $tax_included) { return true; }
+    }
+    if (!function_exists('delete_supplier')) {
+        function delete_supplier($supplier_id) { return true; }
+    }
+    if (!function_exists('get_supplier_details')) {
+        function get_supplier_details($supplier_id, $to = null, $all = true) { return []; }
+    }
+    if (!function_exists('get_supplier')) {
+        function get_supplier($supplier_id) { return ['supplier_id' => $supplier_id, 'supp_name' => 'Test Supplier', 'supp_ref' => 'SUP' . $supplier_id, 'address' => '123 Supplier St', 'curr_code' => 'USD', 'tax_group_id' => 1, 'payment_terms' => 1, 'credit_limit' => 10000.0, 'inactive' => 0]; }
+    }
+    if (!function_exists('get_supplier_name')) {
+        function get_supplier_name($supplier_id) { return 'Test Supplier'; }
+    }
+    if (!function_exists('get_supplier_accounts')) {
+        function get_supplier_accounts($supplier_id) { return []; }
+    }
+    if (!function_exists('get_supplier_contacts')) {
+        function get_supplier_contacts($supplier_id, $action) { return []; }
+    }
+    if (!function_exists('get_current_supp_credit')) {
+        function get_current_supp_credit($supplier_id) { return 0.0; }
+    }
+    if (!function_exists('is_new_supplier')) {
+        function is_new_supplier($id) { return true; }
+    }
+    if (!function_exists('get_supplier_currency')) {
+        function get_supplier_currency($supplier_id) { return 'USD'; }
+    }
+    if (!function_exists('get_suppliers_search')) {
+        function get_suppliers_search($supplier) { return []; }
+    }
+    
+    // Supplier Trans Functions
+    if (!function_exists('write_supp_trans')) {
+        function write_supp_trans($type, $trans_no, $supplier_id, $date_, $due_date, $reference, $supp_reference, $amount, $amount_tax, $discount, $err_msg, $rate, $included) { return true; }
+    }
+    if (!function_exists('get_supp_trans')) {
+        function get_supp_trans($trans_no, $trans_type, $supplier_id) { return []; }
+    }
+    if (!function_exists('get_supp_payment_before')) {
+        function get_supp_payment_before($supplier_id, $date) { return ''; }
+    }
+    if (!function_exists('exists_supp_trans')) {
+        function exists_supp_trans($type, $type_no) { return false; }
+    }
+    if (!function_exists('void_supp_trans')) {
+        function void_supp_trans($type, $type_no) { return true; }
+    }
+    if (!function_exists('clear_supp_trans')) {
+        function clear_supp_trans($type, $type_no) { return true; }
+    }
+    if (!function_exists('post_void_supp_trans')) {
+        function post_void_supp_trans($type, $type_no) { return true; }
+    }
+    
+    echo "Added stub functions successfully.\n";
+    
+}
 namespace KsfBankImport\Services {
     if (!function_exists('KsfBankImport\Services\get_exchange_rate_from_to')) {
         function get_exchange_rate_from_to($from, $to, $date) {
