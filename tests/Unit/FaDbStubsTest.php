@@ -101,6 +101,11 @@ final class FaDbStubsTest extends TestCase
         $this->assertIsArray($row);
         $this->assertSame(1, (int) $row['id']);
         $this->assertFalse(db_fetch($result));
+
+        $prefixed = db_query('SELECT id FROM 0_bank_accounts ORDER BY id LIMIT 1');
+        $prefixedRow = db_fetch($prefixed);
+        $this->assertIsArray($prefixedRow);
+        $this->assertSame(1, (int) $prefixedRow['id']);
     }
 
     public function testDbFetchAssocAliasesDbFetch(): void

@@ -28,6 +28,10 @@ namespace {
 			$testPdo = $GLOBALS['__FA_TEST_PDO'] ?? null;
 			if ($testPdo instanceof \PDO) {
 				try {
+					$driver = $testPdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
+					if ($driver === 'sqlite') {
+						$sql = preg_replace('/\b(0_[A-Za-z0-9_]+)\b/', '`$1`', $sql);
+					}
 					$statement = $testPdo->query($sql);
 					$isWrite = preg_match('/^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i', $sql) === 1;
 					$GLOBALS['__fa_last_update_matched'] = $isWrite && $statement->rowCount() > 0;
