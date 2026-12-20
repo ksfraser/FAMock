@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Ksfraser\FAMock\Tests\Unit;
 
+use Ksfraser\FAMock\SeededDatabase;
 use PHPUnit\Framework\TestCase;
 
 final class FaDbStubsTest extends TestCase
@@ -14,7 +15,7 @@ final class FaDbStubsTest extends TestCase
         $GLOBALS['__fa_table'] = [];
         $GLOBALS['__fa_result_set'] = [];
         $GLOBALS['__fa_result_pos'] = [];
-        unset($GLOBALS['__fa_last_sql'], $GLOBALS['__fa_last_update_matched']);
+        unset($GLOBALS['__fa_last_sql'], $GLOBALS['__fa_last_update_matched'], $GLOBALS['__FA_TEST_PDO']);
     }
 
     public function testStubsLoadedAndTbPrefDefined(): void
@@ -88,6 +89,18 @@ final class FaDbStubsTest extends TestCase
         $this->assertSame(['1' => 1], $r2);
         $r3 = db_fetch("SELECT 1 FROM 0_prefs WHERE pref_name LIKE 'abc_%'");
         $this->assertFalse($r3);
+    }
+
+    public function testDbQueryDelegatesToInjectedPdo(): void
+    {
+        $GLOBALS['__FA_TEST_PDO'] = SeededDatabase::createPdo();
+
+        $result = db_query('SELECT id FROM `bank_accounts` ORDER BY id LIMIT 1');
+        $row = db_fetch($result);
+
+        $this->assertIsArray($row);
+        $this->assertSame(1, (int) $row['id']);
+        $this->assertFalse(db_fetch($result));
     }
 
     public function testDbFetchAssocAliasesDbFetch(): void

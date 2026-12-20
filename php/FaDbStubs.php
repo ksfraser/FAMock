@@ -24,6 +24,23 @@ namespace {
 		function db_query(string $sql, $error = null) {
 			$GLOBALS['__fa_last_sql'] = $sql;
 			$GLOBALS['__fa_last_update_matched'] = false;
+
+			$testPdo = $GLOBALS['__FA_TEST_PDO'] ?? null;
+			if ($testPdo instanceof \PDO) {
+				try {
+					$statement = $testPdo->query($sql);
+					$isWrite = preg_match('/^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i', $sql) === 1;
+					$GLOBALS['__fa_last_update_matched'] = $isWrite && $statement->rowCount() > 0;
+					return (object)[
+						'type' => 'pdo',
+						'statement' => $statement,
+						'consumed' => false,
+					];
+				} catch (\PDOException $e) {
+					return (object)['type' => 'empty', 'data' => [], 'consumed' => false];
+				}
+			}
+
 			if (stripos($sql, 'INSERT') === 0) {
 				if (preg_match("/VALUES\s*\('([^']*)',\s*'([^']*)'\)/", $sql, $m)) {
 					$GLOBALS['__fa_table'][] = ['pref_name' => stripslashes($m[1]), 'pref_value' => stripslashes($m[2])];
@@ -110,6 +127,10 @@ namespace {
 
 	if (!function_exists('db_fetch')) {
 	function db_fetch($res) {
+		if (is_object($res) && ($res->type ?? null) === 'pdo') {
+			$row = $res->statement->fetch(\PDO::FETCH_ASSOC);
+			return $row === false ? false : $row;
+		}
 		// Handle ArrayIterator directly (e.g., from get_customer_details_all())
 		if ($res instanceof \ArrayIterator) {
 			$current = $res->current();
