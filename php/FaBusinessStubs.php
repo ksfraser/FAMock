@@ -1583,8 +1583,6 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function post_void_supp_trans($type, $type_no) { return true; }
     }
     
-    echo "Added stub functions successfully.\n";
-    
     // Credit Status Functions
     if (!function_exists('add_credit_status')) {
         function add_credit_status($account_code, $account_name, $account_type) { return true; }
@@ -2402,8 +2400,6 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
     if (!function_exists('post_void_supp_trans')) {
         function post_void_supp_trans($type, $type_no) { return true; }
     }
-    
-    echo "Added stub functions successfully.\n";
     
 }
 namespace KsfBankImport\Services {
