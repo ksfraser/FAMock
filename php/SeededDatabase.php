@@ -252,7 +252,8 @@ final class SeededDatabase
                 last_matched_ts TEXT,
                 category TEXT,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-                updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE (name, partner_type)
             )',
             'bi_uploaded_files' => 'CREATE TABLE IF NOT EXISTS `bi_uploaded_files` (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
