@@ -757,7 +757,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
     }
     if (!function_exists('get_customer_name')) {
         function get_customer_name($customer_id) {
-            return 'Test Customer';
+            return 'Customer #' . $customer_id;
         }
     }
     if (!function_exists('delete_customer')) {
@@ -837,7 +837,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function get_branch_accounts($branch_id) { return []; }
     }
     if (!function_exists('get_branch_name')) {
-        function get_branch_name($branch_id) { return 'Test Branch'; }
+        function get_branch_name($branch_id) { return 'Branch #' . $branch_id; }
     }
     if (!function_exists('get_cust_branches_from_group')) {
         function get_cust_branches_from_group($group_no) { return []; }
@@ -875,7 +875,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function get_customer($customer_id) { return ['debtor_no' => $customer_id, 'name' => 'Test Customer', 'debtor_ref' => 'CUST' . $customer_id, 'address' => '123 Test St', 'curr_code' => 'USD', 'tax_id' => '', 'dimension_id' => 0, 'dimension2_id' => 0, 'credit_status' => '0', 'payment_terms' => 1, 'discount' => 0.0, 'pymt_discount' => 0.0, 'credit_limit' => 10000.0, 'sales_type' => 1, 'notes' => '', 'inactive' => 0]; }
     }
     if (!function_exists('get_customer_name')) {
-        function get_customer_name($customer_id) { return 'Test Customer'; }
+        function get_customer_name($customer_id) { return 'Customer #' . $customer_id; }
     }
     if (!function_exists('get_customer_habit')) {
         function get_customer_habit($customer_id) { return []; }
@@ -917,7 +917,14 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function write_customer_trans($trans_type, $trans_no, $debtor_no, $BranchNo, $date_, $ref, $Total, $discount, $Tax, $Freight, $FreightTax, $sales_type, $order_no, $ship_via, $due_date, $AllocAmt, $rate, $dimension_id, $dimension2_id, $payment_terms, $tax_included, $prep_amount) { return true; }
     }
     if (!function_exists('get_customer_trans')) {
-        function get_customer_trans($trans_no, $trans_type, $customer_id) { return []; }
+        function get_customer_trans($trans_no, $trans_type, $customer_id = null) {
+            return [
+                'trans_no' => $trans_no,
+                'type' => $trans_type,
+                'debtor_no' => $customer_id ?? 1,
+                'branch_code' => 1,
+            ];
+        }
     }
     if (!function_exists('exists_customer_trans')) {
         function exists_customer_trans($type, $type_no) { return false; }
@@ -926,7 +933,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function get_customer_trans_order($type, $trans_no) { return []; }
     }
     if (!function_exists('get_customer_details_from_trans')) {
-        function get_customer_details_from_trans($type, $type_no) { return []; }
+        function get_customer_details_from_trans($type, $type_no) { return ['name' => 'Customer', 'br_name' => 'Branch']; }
     }
     
     // GL Account Functions
@@ -1655,7 +1662,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function get_branch_accounts($branch_id) { return []; }
     }
     if (!function_exists('get_branch_name')) {
-        function get_branch_name($branch_id) { return 'Test Branch'; }
+        function get_branch_name($branch_id) { return 'Branch #' . $branch_id; }
     }
     if (!function_exists('get_cust_branches_from_group')) {
         function get_cust_branches_from_group($group_no) { return []; }
@@ -1693,7 +1700,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function get_customer($customer_id) { return ['debtor_no' => $customer_id, 'name' => 'Test Customer', 'debtor_ref' => 'CUST' . $customer_id, 'address' => '123 Test St', 'curr_code' => 'USD', 'tax_id' => '', 'dimension_id' => 0, 'dimension2_id' => 0, 'credit_status' => '0', 'payment_terms' => 1, 'discount' => 0.0, 'pymt_discount' => 0.0, 'credit_limit' => 10000.0, 'sales_type' => 1, 'notes' => '', 'inactive' => 0]; }
     }
     if (!function_exists('get_customer_name')) {
-        function get_customer_name($customer_id) { return 'Test Customer'; }
+        function get_customer_name($customer_id) { return 'Customer #' . $customer_id; }
     }
     if (!function_exists('get_customer_habit')) {
         function get_customer_habit($customer_id) { return []; }
@@ -1735,7 +1742,14 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function write_customer_trans($trans_type, $trans_no, $debtor_no, $BranchNo, $date_, $ref, $Total, $discount, $Tax, $Freight, $FreightTax, $sales_type, $order_no, $ship_via, $due_date, $AllocAmt, $rate, $dimension_id, $dimension2_id, $payment_terms, $tax_included, $prep_amount) { return true; }
     }
     if (!function_exists('get_customer_trans')) {
-        function get_customer_trans($trans_no, $trans_type, $customer_id) { return []; }
+        function get_customer_trans($trans_no, $trans_type, $customer_id = null) {
+            return [
+                'trans_no' => $trans_no,
+                'type' => $trans_type,
+                'debtor_no' => $customer_id ?? 1,
+                'branch_code' => 1,
+            ];
+        }
     }
     if (!function_exists('exists_customer_trans')) {
         function exists_customer_trans($type, $type_no) { return false; }
@@ -1744,7 +1758,7 @@ function add_gl_account($account_code, $account_name, $account_type, $account_co
         function get_customer_trans_order($type, $trans_no) { return []; }
     }
     if (!function_exists('get_customer_details_from_trans')) {
-        function get_customer_details_from_trans($type, $type_no) { return []; }
+        function get_customer_details_from_trans($type, $type_no) { return ['name' => 'Customer', 'br_name' => 'Branch']; }
     }
     
     // GL Account Functions
